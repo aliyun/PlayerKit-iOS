@@ -47,6 +47,16 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)bindRenderView:(UIView *)renderView;
 
+/**
+ * @brief 分发全屏状态变化通知（仅供内部使用）。
+ *
+ * @discussion 由 AliPlayerView 在宿主随设备旋转铺满横屏时调用，
+ *             驱动各 Slot 切换横竖屏布局，不触发全屏窗口迁移过渡。
+ *
+ * @warning 这是私有 API，不应在外部调用。
+ */
+- (void)dispatchFullscreenChanged:(BOOL)isFullscreen;
+
 @end
 
 NS_ASSUME_NONNULL_END

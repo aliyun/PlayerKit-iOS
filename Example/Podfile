@@ -28,6 +28,9 @@ def third_party
   # Markdown 渲染库（SceneAiEducation 使用，纯 Swift，iOS 13+）
   pod 'GMarkdown', '~> 0.1.1'
 
+  # 从 GitHub 指定 tag 引入
+  pod 'SwiftMath-pod', :git => 'https://github.com/GIKICoder/SwiftMath.git', :tag => '2.0.1.pod'
+
 end
 
 target 'Example' do

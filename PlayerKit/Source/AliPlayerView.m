@@ -57,6 +57,25 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.slotHostLayout.frame = self.bounds;
+    [self syncRotatedFullscreenState];
+}
+
+// 宿主随设备旋转铺满横屏时同步全屏状态，驱动各 Slot 切换横屏布局；
+// 窗口迁移式全屏过渡期间不介入，避免与过渡回调竞争。
+- (void)syncRotatedFullscreenState {
+    if (_fullscreenTransition.isInFullscreen) return;
+    UIWindow *window = self.window;
+    if (!window) return;
+    CGRect rectInWindow = [self convertRect:self.bounds toView:window];
+    CGRect visible = CGRectIntersection(rectInWindow, window.bounds);
+    // 嵌入式播放器在竖屏宿主中也是宽>高，须以“铺满窗口”区分真实旋转全屏
+    BOOL fillsWindow = !CGRectIsNull(visible) &&
+        CGRectGetWidth(visible) * CGRectGetHeight(visible) >= 0.95 * CGRectGetWidth(window.bounds) * CGRectGetHeight(window.bounds);
+    BOOL rotatedFullscreen = fillsWindow && CGRectGetWidth(self.bounds) > CGRectGetHeight(self.bounds);
+    if (rotatedFullscreen != self.viewState.isFullscreen) {
+        [self.viewState updateFullscreen:rotatedFullscreen];
+        [self.controller dispatchFullscreenChanged:rotatedFullscreen];
+    }
 }
 
 #pragma mark - Public Methods
