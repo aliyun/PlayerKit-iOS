@@ -299,11 +299,36 @@
         [transition enterFullscreenWithPlayerView:playerView
                                          animated:animated
                                        completion:completion];
-    } else {
+    } else if (transition.isInFullscreen) {
         [transition exitFullscreenWithPlayerView:playerView
                                         animated:animated
                                       completion:completion];
+    } else {
+        // 旋转全屏模式（未走窗口迁移）：请求转回竖屏，布局状态由视图随旋转同步回落
+        [self requestPortraitOrientationForView:playerView];
+        [self.notificationDispatcher dispatchFullscreenChanged:NO];
     }
+}
+
+- (void)dispatchFullscreenChanged:(BOOL)isFullscreen {
+    [self.notificationDispatcher dispatchFullscreenChanged:isFullscreen];
+}
+
+// 旋转全屏退出时把界面转回竖屏，方向控制权交还宿主
+- (void)requestPortraitOrientationForView:(UIView *)view {
+#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 160000
+    if (@available(iOS 16.0, *)) {
+        UIWindowScene *scene = view.window.windowScene;
+        if (scene) {
+            UIWindowSceneGeometryPreferencesIOS *prefs = [[UIWindowSceneGeometryPreferencesIOS alloc]
+                initWithInterfaceOrientations:UIInterfaceOrientationMaskPortrait];
+            [scene requestGeometryUpdateWithPreferences:prefs errorHandler:nil];
+            return;
+        }
+    }
+#endif
+    [[UIDevice currentDevice] setValue:@(UIInterfaceOrientationPortrait) forKey:@"orientation"];
+    [UIViewController attemptRotationToDeviceOrientation];
 }
 
 - (void)selectTrack:(TrackQuality *)quality {
