@@ -392,7 +392,7 @@ playerController.chapters = [AiContentAssembler buildChaptersFromResponse:respon
 | Panel anomaly on orientation change | The panel uses `FullscreenTransition.isInFullscreen` to determine current state; ensure the ViewController supports multiple orientations |
 | How to disable a specific AI capability | Simply don't return the corresponding ResultType from the server-side API |
 | SDK version compatibility | Requires Alibaba Cloud Player SDK ≥ 7.16.0 |
-| Markdown rendering issues | Confirm that the GMarkdown dependency (~> 0.1.1) is correctly included in the Podfile |
+| Markdown rendering issues | Confirm the vendored `ThirdParty/AntMarkdown` source is intact and referenced via `:path` in the Podfile |
 | Chapter button appears late | Chapters support lazy loading: AI content is still loading after playback starts, and the button shows only after it is written to `AliPlayerController.chapters`; confirm the `AiAnalysisResponse` contains chapter / summary results |
 | Chapter UI not refreshed after data update | Mutating `ChapterInfo` properties does not trigger a broadcast; reassign `AliPlayerController.chapters` instead |
 | Network timeout | `AiContentLoader` has a 5-second timeout for both connection and reading; customize by creating your own Loader |

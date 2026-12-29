@@ -274,7 +274,7 @@ Scene modules are located in the `PlayerKitScenes` directory and imported via Co
 | `SceneShortVideo` | `PlayerKitScenes/SceneShortVideo` | **Short Video Scene**: Complete solution for short video swipe playback |
 | `SceneLive` | `PlayerKitScenes/SceneLive` | **Live Streaming Scene**: Complete solution for live stream playback. **Additionally depends on the `DemoSettings` module**; must be copied together when integrating standalone |
 | `ScenePlaylist` | `PlayerKitScenes/ScenePlaylist` | **Playlist Scene**: Complete solution for video list playback |
-| `SceneAiEducation` | `PlayerKitScenes/SceneAiEducation` | **AI Education Scene**: AI Education scene with chapter navigation, AI content analysis panel, and Markdown rendering (requires GMarkdown ~> 0.1.1, iOS 13.0+) |
+| `SceneAiEducation` | `PlayerKitScenes/SceneAiEducation` | **AI Education Scene**: AI Education scene with chapter navigation, AI content analysis panel, and Markdown rendering (built-in AntMarkdown, iOS 13.0+) |
 
 > **Cross-platform alignment**: Scene modules are aligned with the Android counterparts (`scene-longvideo` / `scene-shortvideo` / `scene-live` / `scene-playlist`). Business capabilities and UI interactions are consistent across platforms.
 

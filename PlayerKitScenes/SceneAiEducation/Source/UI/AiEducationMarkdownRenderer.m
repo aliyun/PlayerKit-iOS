@@ -7,17 +7,9 @@
 //
 
 #import "AiEducationMarkdownRenderer.h"
+#import "AiEducationMarkdownEngine.h"
 #import "AiEducationColorConstants.h"
-
-#if __has_include(<PlayerKitScenes/PlayerKitScenes-Swift.h>)
-#import <PlayerKitScenes/PlayerKitScenes-Swift.h>
-#define AI_EDU_MARKDOWN_ENGINE_AVAILABLE 1
-#elif __has_include("PlayerKitScenes-Swift.h")
-#import "PlayerKitScenes-Swift.h"
-#define AI_EDU_MARKDOWN_ENGINE_AVAILABLE 1
-#else
-#define AI_EDU_MARKDOWN_ENGINE_AVAILABLE 0
-#endif
+#import <AntMarkdown/AntMarkdown.h>
 
 @implementation AiEducationMarkdownRenderer
 
@@ -35,34 +27,39 @@
 #pragma mark - Public Methods
 
 - (UIView *)createMarkdownView {
-#if AI_EDU_MARKDOWN_ENGINE_AVAILABLE
-    // GMarkdown 渲染视图：内部自带 collectionView 分块渲染，滚动已关闭
-    return [[AiEducationMarkdownView alloc] initWithFrame:CGRectZero];
-
-#else
-    // 降级：多行 UILabel 直出原文
-    UILabel *label = [[UILabel alloc] init];
-    label.numberOfLines = 0;
-    return label;
-
-#endif
+    // AntMarkdown 渲染视图：富文本 + 文本附件（代码块 / 表格 / 公式），
+    // 关闭滚动与编辑，供 cell / header 以普通 UIView 方式嵌入
+    UITextView *textView = [[UITextView alloc] initWithFrame_ant_mark:CGRectZero];
+    textView.scrollEnabled = NO;
+    textView.editable = NO;
+    textView.selectable = YES;
+    textView.backgroundColor = [UIColor clearColor];
+    textView.showsHorizontalScrollIndicator = NO;
+    textView.showsVerticalScrollIndicator = NO;
+    // 关联样式表 id，供引用块布局查找缩进
+    ((AMLayoutManager *)textView.layoutManager).styleId = AiEducationMarkdownStyleId;
+    return textView;
 }
 
 - (CGFloat)renderMarkdown:(nullable NSString *)markdown
                  intoView:(UIView *)view
                     width:(CGFloat)width {
     if (markdown.length == 0 || width <= 0) {
+        if ([view isKindOfClass:[UITextView class]]) {
+            [(UITextView *)view setAttributedText_ant_mark:nil];
+        }
         return 0;
     }
 
-#if AI_EDU_MARKDOWN_ENGINE_AVAILABLE
+    // 渲染由 AntMarkdown (cmark-gfm) 引擎完成，失败返回 nil 走降级
+    NSAttributedString *rendered = [[AiEducationMarkdownEngine shared] render:markdown];
 
-    if ([view isKindOfClass:[AiEducationMarkdownView class]]) {
-        // 渲染由 Swift 侧 GMarkdown 引擎完成，同步返回内容高度
-        return [(AiEducationMarkdownView *)view renderWithMarkdown:markdown width:width];
+    if (rendered && [view isKindOfClass:[UITextView class]]) {
+        UITextView *textView = (UITextView *)view;
+        [textView setAttributedText_ant_mark:rendered];
+        CGSize fitSize = [textView sizeThatFits:CGSizeMake(width, CGFLOAT_MAX)];
+        return ceil(fitSize.height);
     }
-
-#endif
 
     // 降级：原文 + 正文样式，按宽度计算高度
     if ([view isKindOfClass:[UILabel class]]) {

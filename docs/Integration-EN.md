@@ -225,13 +225,13 @@ end
 | `SceneShortVideo` | `PlayerKitScenes/SceneShortVideo` | Short video scene |
 | `SceneLive` | `PlayerKitScenes/SceneLive` | Live streaming scene. **Additionally depends on the `DemoSettings` module** (demo-level config storage). If integrating this scene standalone, you must also copy the `DemoSettings/` directory, otherwise `pod install` will fail |
 | `ScenePlaylist` | `PlayerKitScenes/ScenePlaylist` | Playlist scene |
-| `SceneAiEducation` | `PlayerKitScenes/SceneAiEducation` | AI Education scene (requires iOS 13.0+). **Additionally depends on the `DemoSettings` module and the third-party library `GMarkdown (~> 0.1.1)`** (MIT license, pure Swift, based on swift-markdown + MPITextKit; the library itself supports iOS 13.0+) for Markdown rendering, automatically fetched during `pod install` |
+| `SceneAiEducation` | `PlayerKitScenes/SceneAiEducation` | AI Education scene (requires iOS 13.0+). **Additionally depends on the `DemoSettings` module and `AntMarkdown`** (Apache-2.0 license, pure Objective-C, based on cmark-gfm; source vendored in the repository at `ThirdParty/AntMarkdown` with no external transitive dependencies) for Markdown rendering |
 
 > **SceneAiEducation Dependency Notes**:
 >
 > - This scene contains Swift source code (`swift_version 5.1`). Integrators must use a modern Xcode version with Swift support, and the Podfile must enable `use_frameworks!`.
 > - iOS ≥ 12.2 ships with the Swift runtime built-in, incurring no additional binary size cost; for lower versions, Xcode automatically embeds the runtime.
-> - The default subspec set includes this scene, so a default integration pulls in `GMarkdown` and requires iOS 13.0+. To target older versions, explicitly reference only the desired subspecs (excluding `SceneAiEducation`) in your Podfile to avoid `GMarkdown` and Swift compilation. The core and non-AI scene podspecs declare iOS 9.0; the actual minimum must also satisfy the selected underlying SDK and other dependencies.
+> - The default subspec set includes this scene, so a default integration pulls in `AntMarkdown` and requires iOS 13.0+. To target older versions, explicitly reference only the desired subspecs (excluding `SceneAiEducation`) in your Podfile to avoid `AntMarkdown`. The core and non-AI scene podspecs declare iOS 9.0; the actual minimum must also satisfy the selected underlying SDK and other dependencies.
 > - All other subspecs and the PlayerKit core library remain pure Objective-C and are unaffected.
 
 > **Cross-platform Alignment**: Scene module naming is aligned with the Android counterpart (`scene-longvideo`, `scene-shortvideo`, `scene-live`, `scene-playlist`). Business capabilities and UI interactions for each scene are consistent across platforms.

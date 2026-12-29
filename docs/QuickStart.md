@@ -274,7 +274,7 @@ model.onPlayerConfigBlock = { player in
 | `SceneShortVideo` | `PlayerKitScenes/SceneShortVideo` | **短视频场景**：提供短视频滑动播放的完整解决方案 |
 | `SceneLive` | `PlayerKitScenes/SceneLive` | **直播场景**：提供直播播放的完整解决方案。**额外依赖 `DemoSettings` 模块**，单独集成时需一并拷贝 |
 | `ScenePlaylist` | `PlayerKitScenes/ScenePlaylist` | **列表播放场景**：提供视频列表播放的完整解决方案 |
-| `SceneAiEducation` | `PlayerKitScenes/SceneAiEducation` | **AI 教育场景**：含章节导航、AI 内容解析面板和 Markdown 渲染（依赖 GMarkdown ~> 0.1.1，需 iOS 13.0+） |
+| `SceneAiEducation` | `PlayerKitScenes/SceneAiEducation` | **AI 教育场景**：含章节导航、AI 内容解析面板和 Markdown 渲染（内置 AntMarkdown，需 iOS 13.0+） |
 
 > **跨平台对齐**：场景模块与 Android 端对齐（`scene-longvideo` / `scene-shortvideo` / `scene-live` / `scene-playlist`）。各场景的业务能力和 UI 交互在多端间保持一致。
 

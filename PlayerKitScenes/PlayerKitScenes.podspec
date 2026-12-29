@@ -26,7 +26,6 @@ Pod::Spec.new do |s|
 
   s.ios.deployment_target = '9.0'
   s.static_framework = true
-  s.swift_version = '5.1'
 
   s.default_subspecs = ['SceneLongVideo', 'SceneShortVideo', 'SceneLive', 'ScenePlaylist', 'SceneAiEducation']
 
@@ -79,6 +78,6 @@ Pod::Spec.new do |s|
     ss.dependency 'PlayerKit'
     ss.dependency 'DemoSettings'
     ss.ios.deployment_target = '13.0'
-    ss.dependency 'GMarkdown'
+    ss.dependency 'AntMarkdown'
   end
 end

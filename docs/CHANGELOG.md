@@ -1,5 +1,27 @@
 # 更新日志
 
+## [7.20.0] - 2026-12-29
+
+### SDK 升级
+
+- AliPlayerSDK_iOS: 7.19.0 → 7.20.0
+- AliPlayerSDK_iOS_ARTC: 7.19.0 → 7.20.0
+- RtsSDK: 7.12.0 → 7.20.0
+
+### 变更（接入层需关注）
+
+- **AI 教育场景 Markdown 渲染链路重构**：Markdown 渲染替换为内置的 [FluidMarkdown](https://github.com/antgroup/FluidMarkdown) 源码组件，接入层 API 不变，调用方无需改动
+
+### 修复
+
+- **全屏状态与宿主旋转同步**：宿主视图随设备旋转铺满横屏时，`AliPlayerView` 自动同步全屏状态并分发全屏变化通知，各插槽随之切换横屏布局；旋转全屏退出时请求转回竖屏并将方向控制权交还宿主；窗口迁移式全屏过渡期间不介入，避免与过渡回调竞争
+
+### 文档
+
+- [集成准备](./Integration.md)、[快速开始](./QuickStart.md) 与 [AI 教育场景](./scenes/AiEducation.md) 中 Markdown 渲染组件引用由 GMarkdown 更新为 AntMarkdown
+
+---
+
 ## [7.19.0] - 2026-11-24
 
 ### SDK 升级

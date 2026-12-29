@@ -13,13 +13,12 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  * @brief AI 教育场景 Markdown 渲染器。
  *
- * @discussion Markdown 渲染门面，实际渲染由 Swift 侧基于 GMarkdown
- *             （swift-markdown + MPITextKit）的 AiEducationMarkdownView 提供，
- *             支持标准 CommonMark 语法（标题、列表、加粗、代码块、表格等）。
+ * @discussion Markdown 渲染门面，实际渲染由基于 AntMarkdown（cmark-gfm）
+ *             的 AiEducationMarkdownEngine 提供，支持标准 CommonMark/GFM 语法
+ *             （标题、列表、加粗、代码块、表格、数学公式等）。
  *
- *             与旧的 Down 方案不同，GMarkdown 输出的是「可嵌入的 UIView 组件」
- *             而非 NSAttributedString，故门面改为：先创建可复用的渲染视图，
- *             再按内容宽度渲染并返回内容高度，由调用方据此约束视图高度。
+ *             渲染视图内部滚动已关闭，由调用方配合
+ *             renderMarkdown:intoView:width: 渲染内容并按返回高度约束视图高度。
  *             引擎不可用时降级为 UILabel 渲染原文。
  */
 @interface AiEducationMarkdownRenderer : NSObject

@@ -392,7 +392,7 @@ playerController.chapters = [AiContentAssembler buildChaptersFromResponse:respon
 | 横竖屏切换面板异常 | 面板通过 `FullscreenTransition.isInFullscreen` 判断当前状态，确认 ViewController 支持多方向 |
 | 如何关闭某个 AI 能力 | 服务端接口中不返回对应 ResultType 即可 |
 | SDK 版本兼容性 | 需要阿里云播放器 SDK ≥ 7.16.0 |
-| Markdown 渲染异常 | 确认 Podfile 中已正确引入 GMarkdown 依赖（~> 0.1.1） |
+| Markdown 渲染异常 | 确认仓库内 `ThirdParty/AntMarkdown` 源码完整且 Podfile 中已通过 `:path` 引入 |
 | 章节按钮延迟出现 | 章节支持懒加载：起播后 AI 内容仍在加载，就绪后写入 `AliPlayerController.chapters` 才会显示；确认 `AiAnalysisResponse` 中章节 / 摘要结果非空 |
 | 章节数据更新后 UI 未刷新 | 修改 `ChapterInfo` 元素属性不会触发广播，需重新赋值 `AliPlayerController.chapters` |
 | 网络超时 | `AiContentLoader` 连接和读取超时均为 5 秒，可通过自定义 Loader 调整 |

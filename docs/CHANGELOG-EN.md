@@ -1,5 +1,27 @@
 # Changelog
 
+## [7.20.0] - 2026-12-29
+
+### SDK Upgrade
+
+- AliPlayerSDK_iOS: 7.19.0 → 7.20.0
+- AliPlayerSDK_iOS_ARTC: 7.19.0 → 7.20.0
+- RtsSDK: 7.12.0 → 7.20.0
+
+### Changed (integration notes)
+
+- **AI Education scene Markdown rendering reworked**: Markdown rendering now uses the vendored [FluidMarkdown](https://github.com/antgroup/FluidMarkdown) source component; integration-facing APIs are unchanged and call sites need no changes
+
+### Fixed
+
+- **Fullscreen state syncs with host rotation**: when the host view fills the screen in landscape after device rotation, `AliPlayerView` now syncs the fullscreen state and dispatches the fullscreen-changed notification so slots switch to landscape layout; exiting rotated fullscreen requests portrait orientation and hands rotation control back to the host; the window-migration fullscreen transition is left alone to avoid competing with its callbacks
+
+### Documentation
+
+- [Integration](./Integration-EN.md), [Quick Start](./QuickStart-EN.md) and [AI Education Scene](./scenes/AiEducation-EN.md) now reference AntMarkdown instead of GMarkdown
+
+---
+
 ## [7.19.0] - 2026-11-24
 
 ### SDK Upgrade
